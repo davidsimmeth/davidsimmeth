@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>David Simmeth Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, a builder's notebook of shipped work
+   IDEA: a spec sheet per project, like a product data sheet
+   PICTURE: each project's pipeline drawn as a row of connected stages; big result figures
+   COLOUR and TYPE: black and white plus one mint field; Space Grotesk 700 + Inter
+   LAYOUT: mint hero with the four headline results, then one band per project */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#555,#aaa);--line:light-dark(#e2e2e2,#2a2a2a);--mint:#b8f5d0;--mintInk:#0b0b0b;--chip:light-dark(#f4f4f4,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:17px;margin:26px 0 8px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--mint);color:var(--mintInk)}
+.hero p{max-width:62ch;font-size:17px;margin:16px 0 0}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.nav a{background:#0b0b0b;color:#fff;text-decoration:none;padding:11px 16px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:focus-visible{outline:3px solid #0b0b0b;outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.stat .big{font-size:clamp(30px,4vw,44px)}
+.stat span{display:block;font-size:14px;margin-top:6px;max-width:24ch}
+.proj{border-top:1px solid var(--line)}
+.meta{color:var(--mute);font-size:15px;margin:10px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:8px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:22px 0 4px;counter-reset:s}
+.flow div{flex:1 1 120px;background:var(--chip);border:1px solid var(--line);padding:12px 12px 12px 14px;font-size:14px;position:relative;margin:0 14px 10px 0}
+.flow div b{display:block;font-family:"Space Grotesk",sans-serif;font-size:15px}
+.flow div:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:2px;background:var(--ink)}
+.flow div.hl{background:var(--mint);color:var(--mintInk);border-color:var(--mint)}
+.res{border-left:4px solid var(--mint);padding-left:18px}
+.res .big{font-size:clamp(26px,3vw,34px);margin-top:16px}
+.res p{margin:4px 0 0;font-size:15px}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+p{margin:6px 0;max-width:70ch}
+.diff{color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.flow div{flex-basis:100%;margin-right:0}.flow div:not(:last-child)::after{right:auto;left:20px;top:auto;bottom:-10px;width:2px;height:10px}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+  <h1>David Simmeth builds AI products and keeps the websites small organizations run on current, visible and secure.</h1>
+  <p>Most of my code lives in private repositories, so this page describes the work instead: the problem, the architecture, the decisions and the results. I'm glad to do code walkthroughs on request.</p>
+  <nav class="nav" aria-label="Projects"><a href="#daybreak">Daybreak</a><a href="#dialoga">Dialoga</a><a href="#owneredge">OwnerEdge</a><a href="#practice-site">Therapy practice site</a><a href="#emdr-connect">EMDR Connect</a></nav>
+  <div class="stats">
+    <div class="stat"><div class="big">3h → 45m</div><span>Daily editor time on a national radio network's news brief</span></div>
+    <div class="stat"><div class="big">2 stores</div><span>Bilingual AI Bible app live on iOS and Google Play</span></div>
+    <div class="stat"><div class="big">2 → ~50</div><span>Pages indexed by Google on a legacy WordPress site</span></div>
+    <div class="stat"><div class="big">$0</div><span>Hosting after migrating a community site off WordPress</span></div>
+  </div>
+</div></header>
+
+<main>
+<section class="band proj" id="daybreak"><div class="wrap">
+  <h2>Daybreak: AI news prep for a national radio network</h2>
+  <p class="meta">Sole developer, with the editor as product owner · Feb 2026 to present · in production daily</p>
+  <div class="tags"><span>Python</span><span>FastAPI</span><span>Claude</span><span>Grok</span><span>X API</span><span>RSS</span><span>Railway</span><span>GitHub Actions</span><span>pytest</span></div>
+  <div class="flow">
+    <div><b>Collect</b>65 feeds, 110 X accounts, 700–800 stories</div>
+    <div><b>Enrich</b>Full article text, per-domain rate limits</div>
+    <div class="hl"><b>Two AIs</b>Claude and Grok rank and draft independently</div>
+    <div><b>Editor</b>Reviews side by side, publishes</div>
+    <div class="hl"><b>Learn</b>Compares with the published edition, proposes prompt patches</div>
+  </div>
+  <div class="grid">
+    <div>
+      <h3>The problem</h3>
+      <p>Hosts and producers get a daily brief of ten stories, each with analysis, sources and a bookable guest. One editor built it by hand every night, and it took 2 to 3 hours.</p>
+      <h3>Decisions</h3>
+      <ul>
+        <li><b>Two providers, not one.</b> Every edition gets two takes on each story. If one provider fails, the other covers, with retries and backoff.</li>
+        <li><b>Measuring honestly.</b> Matching by URL undercounted, because editors cite a different outlet on the same event. I replaced it with an LLM judge that matches by news event, one-to-one. Result: about 24% of published stories matched, and 75% were in the candidate pool, so the gap is in selection, not collection.</li>
+        <li><b>Self-training with guardrails.</b> Patterns over several days become prompt patches that the editor reviews. A patch guard blocks changes that would remove required elements such as source links.</li>
+        <li><b>Built for handover.</b> Roles, password reset, health checks, failure alerts with "what to do" steps, timeouts, backups, 140+ tests and a runbook.</li>
+      </ul>
+      <h3>What I'd do differently</h3>
+      <p class="diff">Rank on headlines before fetching full articles (about 80% faster). Build the trustworthy match score first, before months of prompt calibration.</p>
+    </div>
+    <div class="res">
+      <div class="big">2–3h → 45–60m</div><p>Editor time per edition</p>
+      <div class="big">30–40 min</div><p>Unattended run, five nights a week</p>
+      <div class="big">~$105/mo</div><p>Infrastructure, plus AI usage</p>
+      <div class="big">100% human</div><p>Every final decision. AI output is always labeled as a draft.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj" id="dialoga"><div class="wrap">
+  <h2>Dialoga: a bilingual AI Bible study app</h2>
+  <p class="meta">Solo developer: product, mobile, backend, prompts, release · Jan 2026 to present · App Store and Google Play</p>
+  <div class="tags"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>SQLite</span><span>Zustand</span><span>i18next</span><span>Node</span><span>Railway</span><span>Claude</span><span>EAS + OTA</span></div>
+  <div class="flow">
+    <div><b>Reader</b>11 translations offline in SQLite</div>
+    <div><b>Ask</b>Passage, question, tradition, study level</div>
+    <div class="hl"><b>Guardrails</b>Theology rules, licensed-text stand-ins</div>
+    <div><b>Provider layer</b>Claude, with Grok as standby (one env var)</div>
+    <div class="hl"><b>Echo guard</b>Blocks injected phrases before the reply</div>
+  </div>
+  <div class="grid">
+    <div>
+      <h3>The problem</h3>
+      <p>Bible apps offer either plain text or one fixed commentary. General chatbots don't know your passage or your tradition, and they will preach, pray "as" a believer, or quote copyrighted translations.</p>
+      <h3>Decisions</h3>
+      <ul>
+        <li><b>Guardrails for a sensitive subject.</b> Answers are tailored to Catholic, Protestant, Orthodox or non-denominational readers. Disputed doctrine is presented fairly, and there's pastoral care for suffering and doubt. No preaching and no praying as a person.</li>
+        <li><b>Copyright the AI never sees.</b> Licensed translations (NLT, NKJV, NBLA) are shown to the reader, but the AI gets a public-domain stand-in of the same chapter, plus a check that removes licensed wording quoted from memory.</li>
+        <li><b>No single-vendor lock-in.</b> A provider layer and a cross-provider eval harness: 79 cases through the real routes, automatic guardrail checks, blind cross-grading and a READY or NOT READY verdict. It found 4 blockers, which were fixed before the standby model was cleared.</li>
+        <li><b>Shipping solo.</b> Custom Claude Code skills run parallel iOS and Android builds and submissions. Over-the-air updates cover JavaScript fixes.</li>
+      </ul>
+      <h3>What I'd do differently</h3>
+      <p class="diff">Build the eval harness first, so prompt changes are decided by data rather than spot checks. Plan Spanish from day one instead of retrofitting every screen and prompt.</p>
+    </div>
+    <div class="res">
+      <div class="big">iOS + Android</div><p>Live in both stores, v1.4.24</p>
+      <div class="big">2 languages</div><p>English and Spanish throughout, including the AI</p>
+      <div class="big">79 eval cases</div><p>Run before any model or prompt switch</p>
+      <div class="big">265 tests</div><p>Backend test suite</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj" id="owneredge"><div class="wrap">
+  <h2>OwnerEdge: a proof of concept for rental property decisions</h2>
+  <p class="meta">Solo developer · built Feb 2026 · proof of concept and demonstration platform, used for my own investment research (not sold commercially) · <a href="https://owneredge.vercel.app/?demo">Try the live demo</a> (sample data)</p>
+  <div class="tags"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span><span>FastAPI</span><span>RentCast API</span><span>Vercel</span><span>Railway</span></div>
+  <div class="flow">
+    <div><b>Comps</b>Rentals near an address, with market stats</div>
+    <div class="hl"><b>Premiums</b>17 improvements scaled to the market tier</div>
+    <div><b>ROI + NOI</b>Payback, debt service, 10-year projections</div>
+    <div class="hl"><b>Area scan</b>Actual vs. expected rent flags value-add</div>
+    <div><b>Proposal</b>Printable investment summary</div>
+  </div>
+  <div class="grid">
+    <div>
+      <h3>The question</h3>
+      <p>Should a rental owner pay for a kitchen remodel, in-unit laundry or new flooring? Given the local market, current rent, cost and downtime, does the improvement pay for itself, and how fast?</p>
+      <h3>Decisions</h3>
+      <ul>
+        <li><b>A 50-request-a-month data budget.</b> A thin FastAPI proxy with a 7-day cache keeps the API key off the client and makes repeat research free.</li>
+        <li><b>The math runs in the browser.</b> The ROI, NOI, mortgage, projection and scoring models are plain TypeScript modules: results update instantly, and the API stays small.</li>
+        <li><b>From comps to a judgment.</b> Each comp gets an expected rent from its size, bedrooms and age. Properties below 85% of expected surface as value-add candidates.</li>
+        <li><b>Built fast.</b> From an empty repo to a deployed app in about two days, shipped in small steps.</li>
+      </ul>
+      <h3>What I'd do differently</h3>
+      <p class="diff">Learn improvement premiums from listing data instead of estimate ranges. Move saved properties from browser storage to accounts and a database. Add tests for the financial math.</p>
+    </div>
+    <div class="res">
+      <div class="big">6 tools</div><p>Comps, premiums, insights, ROI, NOI, area analysis</p>
+      <div class="big">~2 days</div><p>From idea to a deployed demo</p>
+      <div class="big">Research</div><p>Used to evaluate real markets and properties</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj" id="practice-site"><div class="wrap">
+  <h2>A therapy practice's WordPress site: SEO, AEO, security, stability</h2>
+  <p class="meta">Sole technical lead · client: a private therapy practice in Southern California · Feb 2026 to present</p>
+  <div class="tags"><span>WordPress</span><span>PHP 8.3</span><span>MySQL</span><span>WP-CLI</span><span>Yoast</span><span>JSON-LD</span><span>llms.txt</span><span>GA4</span><span>Wordfence</span><span>Claude Code skills</span></div>
+  <div class="flow">
+    <div class="hl"><b>Visibility</b>robots.txt fix lets Google render pages</div>
+    <div><b>SEO + AEO</b>Titles, schema, llms.txt, AI crawler access</div>
+    <div><b>Stability</b>PHP 7.4 → 8.3, current plugins, data repair</div>
+    <div><b>Security</b>Firewall, scanning, 2FA, credential rotation</div>
+    <div class="hl"><b>Measure</b>GA4 lead events, audit history</div>
+  </div>
+  <div class="grid">
+    <div>
+      <h3>The problem</h3>
+      <p>The site ran a 2019 theme its vendor no longer maintains, on end-of-life PHP with outdated plugins, behind a firewall that blocked saving code through the admin. Google had indexed 2 pages, and analytics was a retired tag. The goal was to keep the design and theme and make the site current, visible, secure and stable.</p>
+      <h3>Decisions</h3>
+      <ul>
+        <li><b>Why Google couldn't see it.</b> An old robots.txt blocked the theme and plugin assets, so pages couldn't render. Fixing it moved indexing from 2 to 13 pages in five days.</li>
+        <li><b>Keeping the existing theme on PHP 8.</b> I patched fatal syntax in the theme's LESS compiler. Then I traced a page-editor crash to 23 custom-field records whose serialized data an old migration had wrapped in &lt;p&gt; tags. One SQL fix repaired them.</li>
+        <li><b>Working around the firewall.</b> Schema, analytics and a layout-shift fix ship as must-use plugins deployed over SSH.</li>
+        <li><b>Answer engine optimization.</b> An llms.txt summary for AI systems, explicit AI crawler access in robots.txt, and FAQPage structured data, so AI assistants can read and cite the practice.</li>
+        <li><b>Careful security hardening.</b> Firewall, malware scanning, two-factor sign-in and current plugins. Backups first and reversible changes, each checked against the live site and a shared app on the same hosting.</li>
+        <li><b>Repeatable audits.</b> A custom SEO audit skill tracks indexing, rankings, titles and stale directory data, run against run.</li>
+      </ul>
+      <h3>What I'd do differently</h3>
+      <p class="diff">Start any inherited WordPress site with a full user, plugin and file audit before SEO. Sort out lapsed plugin licenses at the start, so updates are never blocked.</p>
+    </div>
+    <div class="res">
+      <div class="big">2 → ~50</div><p>Pages indexed by Google</p>
+      <div class="big">#1</div><p>"Trauma therapist" in the practice's city, plus page 1 for its main specialties</p>
+      <div class="big">0.25 → 0.015</div><p>Cumulative layout shift. Desktop PageSpeed 93.</p>
+      <div class="big">PHP 8.3</div><p>Same design on a supported runtime: current plugins, working editor, clean scan</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj" id="emdr-connect"><div class="wrap">
+  <h2>EMDR Connect: from WordPress to static, still editable by volunteers</h2>
+  <p class="meta">Sole developer · built Jan 2026 · <a href="https://www.emdrconnect.com">emdrconnect.com</a></p>
+  <div class="tags"><span>Astro</span><span>MDX</span><span>Decap CMS</span><span>Netlify Identity</span><span>Formspree</span><span>Node</span></div>
+  <div class="flow">
+    <div><b>Facilitator</b>Signs in with Google</div>
+    <div class="hl"><b>Decap CMS</b>Edits an event in a form</div>
+    <div><b>Git</b>Events stored as Markdown</div>
+    <div><b>Netlify</b>Static build with security headers</div>
+    <div class="hl"><b>RSVP</b>Formspree emails the organizers</div>
+  </div>
+  <div class="grid">
+    <div>
+      <h3>The problem</h3>
+      <p>A peer community of Los Angeles EMDR therapists, active since 2015, ran on WordPress, which meant ongoing updates, a database and hosting costs for a small events site. The goal: move off WordPress to something fast, free to host and nearly maintenance-free, without losing content or search history, and still let volunteer facilitators post events themselves.</p>
+      <h3>Decisions</h3>
+      <ul>
+        <li><b>Static, but editable.</b> Git-backed Decap CMS keeps the simplicity of static hosting and still gives non-developers a simple form.</li>
+        <li><b>Keeping search history.</b> A scraper moved 17 past events. Old URLs return 301 redirects, and old WordPress system paths return 410 Gone.</li>
+        <li><b>Move only what needed moving.</b> The working email list moved to its own subdomain, so the main site could go fully static.</li>
+      </ul>
+      <h3>What I'd do differently</h3>
+      <p class="diff">Add an attendee view per event to the CMS, so organizers don't tally RSVP emails by hand.</p>
+    </div>
+    <div class="res">
+      <div class="big">$0</div><p>Hosting on Netlify's free tier</p>
+      <div class="big">0 plugins</div><p>No database, server code or updates to maintain</p>
+      <div class="big">Self-serve</div><p>Facilitators publish events without a developer</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p>How I work: with AI coding tools (Claude Code, including custom skills I've written for releases, SEO audits and testing), a living PRD and changelog for every project, and tests, evals and runbooks so the work can be measured and handed over.</p>
+</div></footer>
+</body>
+</html>
