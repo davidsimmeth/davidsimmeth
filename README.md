@@ -6,7 +6,7 @@ I build AI products and keep the websites small organizations run on current, vi
 |---|---|---|
 | [Daybreak](case-studies/daybreak.md) | AI pipeline that drafts a national radio network's daily news-prep brief, with two AI providers and a self-training loop | Python, FastAPI, Claude, Grok, Railway |
 | [Dialoga](case-studies/dialoga.md) | Bilingual AI Bible study app, live on iOS and Android, with a cross-provider eval harness | React Native, Expo, TypeScript, Node, Claude |
-| [OwnerEdge](case-studies/owneredge.md) | Proof of concept for rental investors: comps, improvement ROI, full NOI model and area analysis to spot value-add opportunities. Used for my own research. [Live demo](https://owneredge.vercel.app/?demo). | React, TypeScript, FastAPI, RentCast API |
+| [OwnerEdge](case-studies/owneredge.md) | Proof of concept for rental investors: comps, improvement ROI, full NOI model and area analysis to spot value-add opportunities. Used for my own research. | React, TypeScript, FastAPI, RentCast API |
 | [Therapy practice website](case-studies/therapy-practice-website.md) | Legacy WordPress site kept on its theme and made current: indexing from 2 to about 50 pages, AEO, a PHP 8 upgrade, security hardening, GA4 lead tracking | WordPress, PHP, WP-CLI, schema.org, llms.txt, GA4 |
 | [EMDR Connect](case-studies/emdr-connect.md) | Migration from WordPress to a fast, low-maintenance static Astro site that volunteers edit through a CMS | Astro, Decap CMS, Netlify |
 
