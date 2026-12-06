@@ -26,9 +26,6 @@ a{color:inherit}
 .nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .nav a{background:#0b0b0b;color:#fff;text-decoration:none;padding:11px 16px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 .nav a:focus-visible{outline:3px solid #0b0b0b;outline-offset:3px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
-.stat .big{font-size:clamp(30px,4vw,44px)}
-.stat span{display:block;font-size:14px;margin-top:6px;max-width:24ch}
 .proj{border-top:1px solid var(--line)}
 .meta{color:var(--mute);font-size:15px;margin:10px 0 0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -46,7 +43,7 @@ ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
 p{margin:6px 0;max-width:70ch}
 .diff{color:var(--mute);font-size:15px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.flow div{flex-basis:100%;margin-right:0}.flow div:not(:last-child)::after{right:auto;left:20px;top:auto;bottom:-10px;width:2px;height:10px}}
 </style>
 </head>
@@ -55,12 +52,6 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
   <h1>David Simmeth Development Portfolio</h1>
   <p>A brief description of some of my personal projects.</p>
   <nav class="nav" aria-label="Projects"><a href="#daybreak">Daybreak</a><a href="#dialoga">Dialoga</a><a href="#owneredge">OwnerEdge</a><a href="#practice-site">Therapy practice site</a><a href="#emdr-connect">EMDR Connect</a></nav>
-  <div class="stats">
-    <div class="stat"><div class="big">3h → 45m</div><span>Daily editor time on a national radio network's news brief</span></div>
-    <div class="stat"><div class="big">2 stores</div><span>Bilingual AI Bible app live on iOS and Google Play</span></div>
-    <div class="stat"><div class="big">2 → ~50</div><span>Pages indexed by Google on a legacy WordPress site</span></div>
-    <div class="stat"><div class="big">$0</div><span>Hosting after migrating a community site off WordPress</span></div>
-  </div>
 </div></header>
 
 <main>
