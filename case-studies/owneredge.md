@@ -4,6 +4,7 @@
 **Role:** Solo developer: concept, financial modeling, frontend, API, deployment
 **Timeline:** Built February 2026
 **Stack:** React 19, TypeScript, Vite, Tailwind CSS, FastAPI (Python 3.13), RentCast API, Vercel, Railway
+**Try it:** [Live demo](https://owneredge.vercel.app/?demo) (runs on generated sample data for a fictional market; start on the Rent Comps tab and press Search)
 
 ## The question it answers
 
@@ -58,7 +59,7 @@ I use OwnerEdge as a research tool to size up opportunities: checking whether a 
 
 ## Demo mode
 
-Demo mode runs entirely on generated sample data. Comp searches return a deterministic set of listings for a fictional market, "Sampleton, CA", with a few built-in over- and under-performers so the area analysis has something to find. Demo mode never calls the API, so it costs nothing in data quota, and it keeps its sample property separate from any real saved properties.
+The public demo runs entirely on generated sample data. Comp searches return a deterministic set of listings for a fictional market, "Sampleton, CA", with a few built-in over- and under-performers so the area analysis has something to find. Demo mode never calls the API, so it costs nothing in data quota, and it keeps its sample property separate from any real saved properties.
 
 ## What I'd do differently
 
