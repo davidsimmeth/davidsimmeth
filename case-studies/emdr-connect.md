@@ -49,7 +49,7 @@ flowchart TD
 
 ## Results
 
-- **$0 hosting** on Netlify's free tier, with no WordPress core, theme or plugins to maintain.
+- Hosted on Netlify's free tier, with no WordPress core, theme or plugins to maintain.
 - Facilitators publish and edit events themselves through the CMS.
 - Fast static pages, the event archive preserved, and the old URLs redirected.
 

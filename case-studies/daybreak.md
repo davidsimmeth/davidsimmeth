@@ -53,7 +53,6 @@ flowchart TD
 
 - Editor time down from **2 to 3 hours to 45 to 60 minutes** per edition.
 - Runs unattended on a daylight-saving-aware schedule, five nights a week. End to end takes about 30 to 40 minutes.
-- Infrastructure costs about **$105 a month** plus AI usage.
 - Every final decision stays human: AI output is always labeled as a draft.
 
 ## What I'd do differently
