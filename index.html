@@ -124,32 +124,34 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 
 <section class="band proj" id="owneredge"><div class="wrap">
   <h2>OwnerEdge: a proof of concept for rental property decisions</h2>
-  <p class="meta">Solo developer · built Feb 2026 · proof of concept and demonstration platform, used for my own investment research (not sold commercially)</p>
-  <div class="tags"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span><span>FastAPI</span><span>RentCast API</span><span>Vercel</span><span>Railway</span></div>
+  <p class="meta">Solo developer · first version Feb 2026, expanded Dec 2026 · proof of concept and demonstration platform, used for my own investment research (not sold commercially)</p>
+  <div class="tags"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span><span>FastAPI</span><span>RentCast API</span><span>Supabase</span><span>Vitest</span><span>Vercel</span><span>Railway</span></div>
   <div class="flow">
-    <div><b>Comps</b>Rentals near an address, with market stats</div>
-    <div class="hl"><b>Premiums</b>17 improvements scaled to the market tier</div>
-    <div><b>ROI + NOI</b>Payback, debt service, 10-year projections</div>
-    <div class="hl"><b>Area scan</b>Actual vs. expected rent flags value-add</div>
-    <div><b>Proposal</b>Printable investment summary</div>
+    <div><b>Market</b>Rent comps, area scoring, two-year rent trend</div>
+    <div class="hl"><b>Improvements</b>23 improvements scaled to the market and property type</div>
+    <div><b>Decide</b>Verdict, payback and options; ticked ones form the plan</div>
+    <div class="hl"><b>Pro forma</b>NOI, financing, NPV and IRR, keep or sell</div>
+    <div><b>Plan</b>Printable plan, portfolio view, work tracked</div>
   </div>
   <div class="grid">
     <div>
       <h3>The question</h3>
-      <p>Should a rental owner pay for a kitchen remodel, in-unit laundry or new flooring? Given the local market, current rent, cost and downtime, does the improvement pay for itself, and how fast?</p>
+      <p>Should a rental owner pay for a kitchen remodel, in-unit laundry or an added bedroom? Which improvements earn back fastest in this market, what do they do to the property's income and value, how should they be paid for, and is the owner better off keeping or selling?</p>
       <h3>Decisions</h3>
       <ul>
-        <li><b>A 50-request-a-month data budget.</b> A thin FastAPI proxy with a 7-day cache keeps the API key off the client and makes repeat research free.</li>
-        <li><b>The math runs in the browser.</b> The ROI, NOI, mortgage, projection and scoring models are plain TypeScript modules: results update instantly, and the API stays small.</li>
+        <li><b>A 50-request-a-month data budget.</b> A thin FastAPI proxy caches every lookup on a persistent volume, so repeat research is free and the cache survives deploys.</li>
+        <li><b>An access key on the API.</b> The demo is public; the real-data API refuses any request without the key, and refuses everything if the key isn't set.</li>
+        <li><b>No owner names.</b> Public-record lookups drop the owner's name before anything reaches the browser.</li>
+        <li><b>The math runs in the browser.</b> Payback, NOI, NPV and IRR, buyer prices and after-tax models are plain TypeScript modules with 206 unit tests: results update instantly, and the API stays small.</li>
         <li><b>From comps to a judgment.</b> Each comp gets an expected rent from its size, bedrooms and age. Properties below 85% of expected surface as value-add candidates.</li>
-        <li><b>Built fast.</b> From an empty repo to a deployed app in about two days, shipped in small steps.</li>
       </ul>
       <h3>What I'd do differently</h3>
-      <p class="diff">Learn improvement premiums from listing data instead of estimate ranges. Move saved properties from browser storage to accounts and a database. Add tests for the financial math.</p>
+      <p class="diff">Learn improvement premiums from listing data automatically instead of estimate ranges. Share plans by link now that accounts exist. Count interest and seasoning time when buying and improving.</p>
     </div>
     <div class="res">
-      <div class="big">6 tools</div><p>Comps, premiums, insights, ROI, NOI, area analysis</p>
-      <div class="big">~2 days</div><p>From idea to a deployed demo</p>
+      <div class="big">4 steps</div><p>Market, Improvements, Decide, Pro forma</p>
+      <div class="big">23</div><p>Improvement types, by property type</p>
+      <div class="big">225 tests</div><p>Financial models and API</p>
       <div class="big">Research</div><p>Used to evaluate real markets and properties</p>
     </div>
   </div>
