@@ -51,7 +51,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 <header class="band hero"><div class="wrap">
   <h1>David Simmeth Development Portfolio</h1>
   <p>A brief description of some of my personal projects.</p>
-  <nav class="nav" aria-label="Projects"><a href="#daybreak">Daybreak</a><a href="#dialoga">Dialoga</a><a href="#owneredge">OwnerEdge</a><a href="#practice-site">Therapy practice site</a><a href="#emdr-connect">EMDR Connect</a></nav>
+  <nav class="nav" aria-label="Projects"><a href="#daybreak">Daybreak</a><a href="#dialoga">Dialoga</a><a href="#owneredge">OwnerEdge</a><a href="#hydrogen">Hydrogen Station Board</a><a href="#practice-site">Therapy practice site</a><a href="#emdr-connect">EMDR Connect</a></nav>
 </div></header>
 
 <main>
@@ -153,6 +153,41 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       <div class="big">23</div><p>Improvement types, by property type</p>
       <div class="big">225 tests</div><p>Financial models and API</p>
       <div class="big">Research</div><p>Used to evaluate real markets and properties</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj" id="hydrogen"><div class="wrap">
+  <h2>Hydrogen Station Board: where can I fill up right now?</h2>
+  <p class="meta">Solo developer · built Dec 2026 · in daily personal use for my own hydrogen fuel-cell car</p>
+  <div class="tags"><span>TypeScript</span><span>React 19</span><span>Vite</span><span>Tailwind</span><span>Installable web app</span><span>Web Push</span><span>Supabase</span><span>Deno</span><span>Vercel</span><span>Vitest</span></div>
+  <div class="flow">
+    <div><b>Archive</b>Public status feed saved every minute</div>
+    <div class="hl"><b>Details</b>Names, hours, messages and prices from station pages</div>
+    <div><b>Board</b>Nearest stations that can fill now</div>
+    <div class="hl"><b>Conflicts</b>Telemetry says working, operator says down</div>
+    <div><b>Alerts</b>Favorites: down, back, low fuel, new message</div>
+  </div>
+  <div class="grid">
+    <div>
+      <h3>The question</h3>
+      <p>California's roughly 50 hydrogen stations report minute-fresh status, but on a phone it's an alphabetical list with no distance sort, alerts or history, and a station shown as open often can't deliver a fill. Where is the nearest station that can fill my car right now, and is it really working?</p>
+      <h3>Decisions</h3>
+      <ul>
+        <li><b>Save history first.</b> The public feed keeps no history, so an archiver records every change once a minute; every day not recorded is lost for good.</li>
+        <li><b>Free to run.</b> The archiver moved from an always-on server into scheduled Supabase functions, which kept parsing light and storage within free-plan limits.</li>
+        <li><b>Never show old data as current.</b> Every screen shows when it was checked, and a banner warns if the archive stops updating.</li>
+        <li><b>Alerts that don't cry wolf.</b> Changes must hold about two minutes, each station alerts at most once per 30 minutes per kind, and quiet hours hold all but "back to working".</li>
+        <li><b>Locked down without sign-in.</b> No public table access; settings need a passcode each phone gets once from a setup QR code.</li>
+      </ul>
+      <h3>What's next</h3>
+      <p class="diff">Reliability scores and "fuel on arrival" odds once enough history builds up, trip planning with a backup station, and a public version only with the status service's permission.</p>
+    </div>
+    <div class="res">
+      <div class="big">Every minute</div><p>Status archived, politely, with history kept</p>
+      <div class="big">~50</div><p>Stations sorted by distance from the phone</p>
+      <div class="big">149 tests</div><p>Parsing, alert rules and app, against saved real pages</p>
+      <div class="big">Daily use</div><p>Checked before every fill-up</p>
     </div>
   </div>
 </div></section>
