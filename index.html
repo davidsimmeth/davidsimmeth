@@ -175,18 +175,19 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       <h3>Decisions</h3>
       <ul>
         <li><b>Save history first.</b> The public feed keeps no history, so an archiver records every change once a minute; every day not recorded is lost for good.</li>
-        <li><b>Free to run.</b> The archiver moved from an always-on server into scheduled Supabase functions, which kept parsing light and storage within free-plan limits.</li>
+        <li><b>Free to run.</b> The archiver moved from an always-on server into scheduled Supabase functions; the old server was retired after 24 hours side by side showed no gaps.</li>
+        <li><b>Measure the storage.</b> Day-one growth would have filled the free database in two weeks. Dropping a duplicated copy of each record cut it from 51 MB to 33 MB and growth to a few MB a day.</li>
         <li><b>Never show old data as current.</b> Every screen shows when it was checked, and a banner warns if the archive stops updating.</li>
         <li><b>Alerts that don't cry wolf.</b> Changes must hold about two minutes, each station alerts at most once per 30 minutes per kind, and quiet hours hold all but "back to working".</li>
         <li><b>Locked down without sign-in.</b> No public table access; settings need a passcode each phone gets once from a setup QR code.</li>
       </ul>
       <h3>What's next</h3>
-      <p class="diff">Reliability scores and "fuel on arrival" odds once enough history builds up, trip planning with a backup station, and a public version only with the status service's permission.</p>
+      <p class="diff">With a month of history: per-station reliability, a fill log and fuel-card tracker, and sorting by price. With a few months: "fuel on arrival" forecasts and a trip planner with a backup station at every stop. A public version only with the status service's permission.</p>
     </div>
     <div class="res">
       <div class="big">Every minute</div><p>Status archived, politely, with history kept</p>
       <div class="big">~50</div><p>Stations sorted by distance from the phone</p>
-      <div class="big">149 tests</div><p>Parsing, alert rules and app, against saved real pages</p>
+      <div class="big">115 tests</div><p>Parsing, alert rules and app, against saved real pages</p>
       <div class="big">Daily use</div><p>Checked before every fill-up</p>
     </div>
   </div>
